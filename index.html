@@ -4,33 +4,38 @@
 <style>
 /* CSS untuk posisi link */
 .container { text-align: center; padding-top: 50px; }
-#myBtn { font-size: 24px; font-weight: bold; text-decoration: none; }
+#myBtn { font-size: 24px; font-weight: bold; text-decoration: none; color: #333; }
 
 /* Gaya dasar untuk modal (popup) */
 .modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); }
 
 /* Konten di dalam modal */
-.modal-content { position: relative; background-color: #fefefe; margin: 15% auto; padding: 40px; border: 1px solid #888; width: 80%; text-align: center; border-radius: 10px; animation-name: animatetop; animation-duration: 0.4s; }
+.modal-content { position: relative; background-color: #282c34; /* Ubah background modal menjadi gelap agar efek terlihat */ margin: 15% auto; padding: 40px; border: 1px solid #888; width: 80%; text-align: center; border-radius: 10px; animation-name: animatetop; animation-duration: 0.4s; }
 
 /* Tombol untuk menutup modal */
-.close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
-.close:hover, .close:focus { color: black; text-decoration: none; cursor: pointer; }
+.close { color: #fff; /* Warna tombol close jadi putih */ float: right; font-size: 28px; font-weight: bold; }
+.close:hover, .close:focus { color: #ccc; text-decoration: none; cursor: pointer; }
 
-/* Aturan animasi */
+/* Aturan animasi modal */
 @keyframes animatetop { from {top: -300px; opacity: 0} to {top: 0; opacity: 1} }
 
 /* --- GAYA BARU UNTUK TEKS DI SINI --- */
-.gradient-text {
-  font-size: 40px; /* Ukuran font lebih besar */
+.glowing-text {
+  font-size: 40px;
   font-weight: bold;
-  /* Membuat background gradien */
-  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #00ffd5, #002bff, #7a00ff);
-  background-size: 400% 400%;
-  /* Menjadikan background hanya terlihat pada teks */
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* Membuat warna font asli menjadi transparan */
-  color: transparent;
+  color: #fff;
+  /* Menerapkan animasi 'glow' */
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+/* Aturan animasi untuk efek berkilau */
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073;
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6;
+  }
 }
 
 </style>
@@ -45,4 +50,18 @@
   <div class="modal-content">
     <span class="close">&times;</span>
     <!-- Menggunakan class baru untuk teks -->
-    <p class="gradient-text">Aku sayang kamu
+    <p class="glowing-text">Aku sayang kamu</p>
+  </div>
+</div>
+
+<script>
+var modal = document.getElementById("myModal");
+var btn = document.getElementById("myBtn");
+var span = document.getElementsByClassName("close")[0];
+btn.onclick = function(e) { e.preventDefault(); modal.style.display = "block"; }
+span.onclick = function() { modal.style.display = "none"; }
+window.onclick = function(event) { if (event.target == modal) { modal.style.display = "none"; } }
+</script>
+
+</body>
+</html>
